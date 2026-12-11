@@ -70,10 +70,12 @@ L'extension a besoin de ContextLinkRouter : voir [docs/NATIF.md](docs/NATIF.md).
 1. Déclarer l'hôte natif : lancer `Register-NativeHost.ps1` depuis le dossier
    de ContextLinkRouter.
 2. Installer l'extension :
-   - **`.xpi` signé** (recommandé) : `npm run paquet` avec les clés d'API
-     Mozilla produit `web-ext-artifacts/mister-no-mixup-<version>/*.xpi`,
-     signé hors catalogue. L'installer depuis `about:addons` → roue dentée →
-     _Installer un module depuis un fichier…_.
+   - **Depuis Modules Firefox** (une fois publiée) :
+     [addons.mozilla.org/firefox/addon/mister-no-mixup@mister-guiiug](https://addons.mozilla.org/firefox/addon/mister-no-mixup@mister-guiiug/),
+     ou le `.xpi` signé de la
+     [dernière release](https://github.com/mister-guiiug/mister-no-mixup/releases/latest),
+     installé depuis `about:addons` → roue dentée → _Installer un module depuis
+     un fichier…_.
    - **Essai** : `about:debugging` → _Ce Firefox_ → _Charger un module
      temporaire…_ → `extension/manifest.json`. Il disparaît au redémarrage de
      Firefox.
@@ -96,8 +98,11 @@ npm run lint:js     # ESLint
 npm run format:check
 npm run lint        # web-ext lint
 npm start           # Firefox avec l'extension chargée
-npm run paquet      # zip, + .xpi signé si WEB_EXT_API_KEY / WEB_EXT_API_SECRET (ou .env)
+npm run paquet      # zip ; avec WEB_EXT_API_KEY / WEB_EXT_API_SECRET (ou .env), SOUMET à addons.mozilla.org
 ```
+
+La publication est automatique : monter la version et pousser — voir
+[docs/MAINTENANCE.fr.md](docs/MAINTENANCE.fr.md).
 
 ## Crédits
 

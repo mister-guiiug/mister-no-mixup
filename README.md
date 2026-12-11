@@ -77,10 +77,11 @@ The extension needs ContextLinkRouter: see [docs/NATIF.md](docs/NATIF.md).
 1. Register the native host: run `Register-NativeHost.ps1` from
    ContextLinkRouter's folder.
 2. Install the extension:
-   - **Signed `.xpi`** (recommended): `npm run paquet` with Mozilla API keys
-     produces `web-ext-artifacts/mister-no-mixup-<version>/*.xpi`,
-     signed off-catalogue. Install it from `about:addons` → gear →
-     _Install Add-on From File…_.
+   - **From Firefox Add-ons** (once published):
+     [addons.mozilla.org/firefox/addon/mister-no-mixup@mister-guiiug](https://addons.mozilla.org/firefox/addon/mister-no-mixup@mister-guiiug/),
+     or the signed `.xpi` of the
+     [latest release](https://github.com/mister-guiiug/mister-no-mixup/releases/latest),
+     installed from `about:addons` → gear → _Install Add-on From File…_.
    - **Trial**: `about:debugging` → _This Firefox_ → _Load Temporary
      Add-on…_ → `extension/manifest.json`. It is removed when Firefox
      restarts.
@@ -103,8 +104,11 @@ npm run lint:js     # ESLint
 npm run format:check
 npm run lint        # web-ext lint
 npm start           # Firefox with the extension loaded
-npm run paquet      # zip, + signed .xpi if WEB_EXT_API_KEY / WEB_EXT_API_SECRET are set (or .env)
+npm run paquet      # zip; with WEB_EXT_API_KEY / WEB_EXT_API_SECRET (or .env), SUBMITS to addons.mozilla.org
 ```
+
+Releases are automated: bump the version and push — see
+[docs/MAINTAINING.md](docs/MAINTAINING.md).
 
 ## Credits
 

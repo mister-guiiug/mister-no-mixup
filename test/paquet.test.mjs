@@ -43,3 +43,157 @@ describe("le manifeste", () => {
     assert.equal(manifeste.homepage_url, "https://github.com/mister-guiiug/mister-no-mixup");
   });
 });
+
+const remplir = (texte) =>
+  texte.replaceAll("{{version}}", manifeste.version).replaceAll("{{id}}", manifeste.browser_specific_settings.gecko.id);
+
+describe("le paquet de déploiement", () => {
+  it("policies.json reste du JSON une fois rempli, et vise l'extension", () => {
+    const { policies } = JSON.parse(remplir(lire("deploiement/policies.json")));
+    const reglage = policies.ExtensionSettings[manifeste.browser_specific_settings.gecko.id];
+    assert.equal(reglage.installation_mode, "force_installed");
+    assert.match(reglage.install_url, /^file:\/\/\/.+\.xpi$/);
+    assert.equal(reglage.private_browsing, true);
+  });
+
+  it("le guide ne laisse aucun gabarit non rempli", () => {
+    assert.doesNotMatch(remplir(lire("deploiement/INSTALLER.md")), /\{\{/);
+  });
+});
+
+describe("la publication", () => {
+  it("n'a pas d'update_url : publiée sur addons.mozilla.org", () => {
+    assert.equal(manifeste.browser_specific_settings.gecko.update_url, undefined);
+  });
+
+  it("soumet au canal listed, avec la fiche", () => {
+    const paquet = lire("scripts/paquet.mjs");
+    assert.match(paquet, /channel: "listed"/);
+    assert.match(paquet, /amoMetadata: path\.join\(racine, "amo", "fiche\.json"\)/);
+    assert.doesNotMatch(paquet, /writeFile\([^)]*updates\.json/u);
+  });
+
+  it("le workflow ne soumet rien sans les secrets, et ne les affiche jamais", () => {
+    const flux = lire(".github/workflows/publication.yml");
+    assert.match(flux, /CLES_PRESENTES: \$\{\{ secrets\.AMO_API_KEY != '' && secrets\.AMO_API_SECRET != '' \}\}/);
+    assert.doesNotMatch(flux, /echo[^\n]*secrets\./);
+    assert.match(flux, /EXIGER_SIGNATURE: "1"/);
+  });
+
+  it("chaque résumé tient dans les 250 caractères d'addons.mozilla.org", () => {
+    for (const langue of ["en", "fr"]) {
+      const messages = JSON.parse(lire(`extension/_locales/${langue}/messages.json`));
+      assert.ok([...messages.extDescription.message].length <= 250, langue);
+      assert.ok([...messages.extName.message].length <= 50, langue);
+    }
+  });
+});
+
+describe("la fiche d'addons.mozilla.org", async () => {
+  const fiche = JSON.parse(lire("amo/fiche.json"));
+  const { etatDe, jeton } = await import("../scripts/amo.mjs");
+  const CATEGORIES = [
+    "alerts-updates",
+    "appearance",
+    "bookmarks",
+    "download-management",
+    "feeds-news-blogging",
+    "games-entertainment",
+    "language-support",
+    "photos-music-videos",
+    "privacy-security",
+    "search-tools",
+    "shopping",
+    "social-communication",
+    "tabs",
+    "web-development",
+    "other",
+  ];
+
+  it("a des catégories connues et la licence du dépôt", () => {
+    assert.ok(fiche.categories.length >= 1 && fiche.categories.length <= 2);
+    for (const c of fiche.categories) assert.ok(CATEGORIES.includes(c), c);
+    assert.equal(fiche.version.license, JSON.parse(lire("package.json")).license);
+  });
+
+  it("décrit l'extension en français et en anglais, avec le dépôt et le prérequis", () => {
+    assert.deepEqual(Object.keys(fiche.description).sort(), ["en-US", "fr"]);
+    for (const langue of Object.keys(fiche.description)) {
+      const texte = fiche.description[langue];
+      assert.ok(texte.length > 200, langue);
+      assert.match(texte, /ContextLinkRouter/, langue);
+      // Les liens sont lus comme des URL, hôte et chemin comparés à l'égal (CodeQL :
+      // js/regex/missing-regexp-anchor, js/incomplete-url-substring-sanitization).
+      const liens = (texte.match(/https:\/\/[^\s)\]]+/g) ?? []).map((lien) => new URL(lien));
+      assert.ok(
+        liens.some((url) => url.hostname === "github.com" && url.pathname === "/mister-guiiug/mister-no-mixup"),
+        langue,
+      );
+    }
+  });
+
+  it("explique aux relecteurs de Mozilla le rôle de l'hôte natif", () => {
+    assert.match(fiche.version.approval_notes, /native messaging host/);
+    assert.match(fiche.version.approval_notes, /claude_contexts/);
+  });
+
+  it("lit l'état d'une version d'après son fichier", () => {
+    assert.equal(etatDe({ file: { status: "public" } }), "publiee");
+    assert.equal(etatDe({ file: { status: "disabled" } }), "refusee");
+    assert.equal(etatDe({ file: { status: "unreviewed" } }), "en-relecture");
+  });
+
+  it("signe un jeton HS256 d'une minute, au nom de la clé", () => {
+    const [entete, corps, signature] = jeton("user:1:2", "secret", 1000).split(".");
+    assert.deepEqual(JSON.parse(Buffer.from(entete, "base64url")), { alg: "HS256", typ: "JWT" });
+    const { iss, iat, exp, jti } = JSON.parse(Buffer.from(corps, "base64url"));
+    assert.deepEqual([iss, iat, exp], ["user:1:2", 1000, 1060]);
+    assert.ok(jti);
+    assert.match(signature, /^[A-Za-z0-9_-]{43}$/);
+  });
+});
+
+describe("le client d'addons.mozilla.org", async () => {
+  const { client, estDebitLimite } = await import("../scripts/amo.mjs");
+  const json = (corps) => ({
+    ok: true,
+    headers: new Headers({ "content-type": "application/json" }),
+    json: async () => corps,
+  });
+
+  it("cherche la version sur toutes les pages, tous canaux, avec un jeton", async () => {
+    const vues = [];
+    const fetch = async (url, { headers }) => {
+      vues.push(String(url));
+      assert.match(headers.Authorization, /^JWT [\w-]+\.[\w-]+\.[\w-]+$/);
+      return String(url).includes("page=2")
+        ? json({ results: [{ version: "1.0.0", channel: "listed", file: { status: "public" } }], next: null })
+        : json({ results: [{ version: "0.9.0" }], next: "https://addons.mozilla.org/api/v5/x/?page=2" });
+    };
+    const amo = client({ cle: "k", secret: "s", fetch });
+    assert.equal((await amo.version("a@b", "1.0.0")).channel, "listed");
+    assert.match(vues[0], /addons\/addon\/a%40b\/versions\/\?filter=all_with_unlisted/);
+    assert.equal(await amo.version("a@b", "9.9.9"), null);
+  });
+
+  it("attend la fin de la relecture, sans dépasser le délai", async () => {
+    let appels = 0;
+    const fetch = async () => {
+      appels += 1;
+      return json({
+        results: [{ version: "1.0.0", file: { status: appels < 3 ? "unreviewed" : "public" } }],
+        next: null,
+      });
+    };
+    const amo = client({ cle: "k", secret: "s", fetch });
+    const dormir = async () => {};
+    assert.equal((await amo.attendre("a@b", "1.0.0", { delai: 60_000, intervalle: 1, dormir })).file.status, "public");
+  });
+
+  it("reconnaît un débit limité (429), et laisse échouer le reste", () => {
+    assert.equal(estDebitLimite(new Error("Submission failed (2): 429")), true);
+    assert.equal(estDebitLimite(new Error("Request was throttled. Expected available in 40287 seconds.")), true);
+    assert.equal(estDebitLimite(new Error("Submission failed (1): 400")), false);
+    assert.equal(estDebitLimite(undefined), false);
+  });
+});

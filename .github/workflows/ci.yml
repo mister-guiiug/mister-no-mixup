@@ -2,8 +2,9 @@
 #
 # Les gestes qu'on ferait avant de signer l'extension : les tests, ESLint et le
 # format, la validation du manifeste par l'outil de Mozilla (web-ext lint, qui
-# échoue sur un avertissement) et le paquet (npm run paquet, sans signature :
-# les clés ne servent qu'en local ou à une future publication).
+# échoue sur un avertissement — comme publication.yml, sans quoi un push vert
+# pourrait bloquer la publication) et le paquet (npm run paquet, sans
+# signature : les clés ne servent qu'à publication.yml).
 #
 # Même nom de job que mister-no-noise et mister-no-prices : c'est le contexte
 # qu'exige le ruleset du compte (CHECKS de scripts/apply-rulesets.mjs, dans
