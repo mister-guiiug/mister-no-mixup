@@ -261,7 +261,8 @@ describe("la fiche tenue par le dépôt (fiche-amo.mjs)", async () => {
 
   it("tire nom, résumé, description et page d'accueil du dépôt", async () => {
     const voulue = await ficheVoulue();
-    assert.equal(voulue.name.fr, "No Mix-up");
+    assert.equal(voulue.name.fr, "Sans mélange");
+    assert.equal(voulue.name["en-US"], "No Mix-up");
     assert.equal(voulue.homepage["en-US"], manifeste.homepage_url);
     assert.deepEqual(voulue.categories, JSON.parse(lire("amo/fiche.json")).categories);
   });

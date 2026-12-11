@@ -2,7 +2,7 @@
   <img src="extension/icons/icone.svg" alt="" width="112">
 </p>
 
-<h1 align="center">No Mix-up</h1>
+<h1 align="center">Sans mélange</h1>
 
 <p align="center">
   <strong>Une extension Firefox qui ouvre les liens de chaque contexte Claude Desktop<br>
