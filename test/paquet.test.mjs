@@ -10,8 +10,8 @@ describe("le manifeste", () => {
     assert.equal(JSON.parse(lire("package.json")).version, manifeste.version);
   });
 
-  it("l'identifiant est mister-claude-contexts@mister-guiiug : celui qu'autorise l'hôte natif", () => {
-    assert.equal(manifeste.browser_specific_settings.gecko.id, "mister-claude-contexts@mister-guiiug");
+  it("l'identifiant est mister-no-mixup@mister-guiiug : celui qu'autorise l'hôte natif", () => {
+    assert.equal(manifeste.browser_specific_settings.gecko.id, "mister-no-mixup@mister-guiiug");
   });
 
   it("ne collecte aucune donnée", () => {
@@ -40,6 +40,6 @@ describe("le manifeste", () => {
   });
 
   it("le dépôt est homepage_url", () => {
-    assert.equal(manifeste.homepage_url, "https://github.com/mister-guiiug/mister-claude-contexts");
+    assert.equal(manifeste.homepage_url, "https://github.com/mister-guiiug/mister-no-mixup");
   });
 });

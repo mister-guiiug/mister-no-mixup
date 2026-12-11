@@ -6,7 +6,7 @@
  * programme local, lancé par Firefox le temps d'une réponse.
  */
 (function (root) {
-  const MCC = root.MCC;
+  const MNM = root.MNM;
   const HOTE = "claude_contexts";
 
   /** Envoie un message à l'hôte ; une réponse `{ ok: false, error }` devient une erreur. */
@@ -15,10 +15,10 @@
     try {
       reponse = await browser.runtime.sendNativeMessage(HOTE, message);
     } catch (e) {
-      throw new MCC.ErreurLien("errHost", String(e?.message ?? e));
+      throw new MNM.ErreurLien("errHost", String(e?.message ?? e));
     }
-    if (!reponse) throw new MCC.ErreurLien("errHostReply", "—");
-    if (reponse.ok !== true && reponse.error) throw new MCC.ErreurLien("errHostReply", String(reponse.error));
+    if (!reponse) throw new MNM.ErreurLien("errHostReply", "—");
+    if (reponse.ok !== true && reponse.error) throw new MNM.ErreurLien("errHostReply", String(reponse.error));
     return reponse;
   }
 
@@ -29,7 +29,7 @@
 
   /** Le lien est-il signé par ContextLinkRouter, pour ce conteneur, il y a moins de 2 minutes ? */
   async function verifier(lien) {
-    if (!MCC.estSigne(lien)) return false;
+    if (!MNM.estSigne(lien)) return false;
     const reponse = await demander({
       cmd: "verify",
       name: lien.nom,
@@ -43,8 +43,8 @@
   /** Crée le conteneur s'il manque, aligne couleur et icône. Ne supprime jamais rien. */
   async function assurerConteneur(ctx) {
     const [existant] = await browser.contextualIdentities.query({ name: ctx.container });
-    if (!existant) return browser.contextualIdentities.create(MCC.nouveauConteneur(ctx));
-    const modifs = MCC.changements(existant, ctx);
+    if (!existant) return browser.contextualIdentities.create(MNM.nouveauConteneur(ctx));
+    const modifs = MNM.changements(existant, ctx);
     if (Object.keys(modifs).length === 0) return existant;
     return browser.contextualIdentities.update(existant.cookieStoreId, modifs);
   }
@@ -53,5 +53,5 @@
     for (const ctx of await contextes()) await assurerConteneur(ctx);
   }
 
-  MCC.natif = { HOTE, demander, contextes, verifier, assurerConteneur, synchroniser };
+  MNM.natif = { HOTE, demander, contextes, verifier, assurerConteneur, synchroniser };
 })(globalThis);

@@ -6,9 +6,9 @@ import globals from "globals";
 
 /**
  * Ce que l'extension partage entre ses scripts classiques, déclaré une fois :
- * l'espace de noms commun (`MCC`), posé par le premier script chargé.
+ * l'espace de noms commun (`MNM`), posé par le premier script chargé.
  */
-const PROPRES = { MCC: "writable" };
+const PROPRES = { MNM: "writable" };
 
 const REGLES = {
   "no-undef": "error",

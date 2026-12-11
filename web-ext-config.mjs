@@ -3,6 +3,6 @@ export default {
   sourceDir: "extension",
   build: {
     overwriteDest: true,
-    filename: "mister-claude-contexts-{version}.zip",
+    filename: "mister-no-mixup-{version}.zip",
   },
 };

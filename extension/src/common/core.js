@@ -2,7 +2,7 @@
 /*
  * Le cœur de l'extension, sans API du navigateur : lecture des liens
  * `ext+claudectx:`, choix des couleurs et icônes des conteneurs. Chargé en
- * premier par le manifeste, il pose l'espace de noms commun `MCC` ; sous Node,
+ * premier par le manifeste, il pose l'espace de noms commun `MNM` ; sous Node,
  * les tests le lisent par `require`.
  *
  * Le format des liens, écrit par ContextLinkRouter (voir docs/NATIF.md) :
@@ -13,7 +13,7 @@
  * d'ouverture (`uriTemplate` du manifeste : `ouvrir.html#%s`).
  */
 (function (root) {
-  const MCC = root.MCC || {};
+  const MNM = root.MNM || {};
 
   const PREFIXE = "ext+claudectx:";
 
@@ -122,7 +122,7 @@
     }
   }
 
-  Object.assign(MCC, {
+  Object.assign(MNM, {
     PREFIXE,
     COULEURS,
     ICONES,
@@ -134,6 +134,6 @@
     changements,
     traduirePage,
   });
-  root.MCC = MCC;
-  if (typeof module !== "undefined" && module.exports) module.exports = MCC;
+  root.MNM = MNM;
+  if (typeof module !== "undefined" && module.exports) module.exports = MNM;
 })(typeof globalThis !== "undefined" ? globalThis : this);

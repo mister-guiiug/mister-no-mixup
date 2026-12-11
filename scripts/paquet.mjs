@@ -34,7 +34,7 @@ if (versionPaquet !== version) {
   throw new Error(`package.json (${versionPaquet}) et manifest.json (${version}) divergent`);
 }
 
-const nom = `mister-claude-contexts-${version}`;
+const nom = `mister-no-mixup-${version}`;
 const dossier = path.join(racine, "web-ext-artifacts", nom);
 await rm(dossier, { recursive: true, force: true });
 await mkdir(dossier, { recursive: true });

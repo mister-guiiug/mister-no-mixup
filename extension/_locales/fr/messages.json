@@ -1,14 +1,14 @@
 {
   "extName": {
-    "message": "Contexts for Claude",
+    "message": "No Mix-up",
     "description": "Nom de l'extension."
   },
   "extShortName": {
-    "message": "Contextes",
+    "message": "No Mix-up",
     "description": "Nom court de l'extension."
   },
   "extDescription": {
-    "message": "Ouvre les liens de chaque contexte Claude Desktop dans son propre conteneur Firefox. Seuls les conteneurs déclarés par ContextLinkRouter sont acceptés, et seuls ses liens signés s'ouvrent sans confirmation.",
+    "message": "Ouvre les liens de chaque contexte Claude Desktop dans son propre conteneur Firefox : fini les comptes mélangés. Seuls les conteneurs déclarés par ContextLinkRouter sont acceptés, et seuls ses liens signés s'ouvrent sans confirmation.",
     "description": "Description de l'extension, dans le gestionnaire de modules."
   },
   "waiting": {

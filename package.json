@@ -1,7 +1,7 @@
 {
-  "name": "mister-claude-contexts",
+  "name": "mister-no-mixup",
   "version": "1.0.0",
-  "description": "Firefox extension that opens the links of each Claude Desktop context in its own Firefox container — signed links only, entirely local.",
+  "description": "Firefox extension that opens each Claude Desktop context's links in its own Firefox container — no more mixed-up accounts, signed links only, entirely local.",
   "private": true,
   "license": "MIT",
   "author": "GuiiuG",

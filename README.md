@@ -2,25 +2,26 @@
   <img src="extension/icons/icone.svg" alt="" width="112">
 </p>
 
-<h1 align="center">Contexts for Claude</h1>
+<h1 align="center">No Mix-up</h1>
 
 <p align="center">
-  <strong>A Firefox extension that opens the links of each Claude Desktop context<br>
-  in its own Firefox container — signed links only, entirely on your machine.</strong>
+  <strong>A Firefox extension that opens each Claude Desktop context's links<br>
+  in its own Firefox container — no more mixed-up accounts, entirely on your machine.</strong>
 </p>
 
 <p align="center">
-  <a href="https://github.com/mister-guiiug/mister-claude-contexts/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/mister-guiiug/mister-claude-contexts/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/mister-guiiug/mister-no-mixup/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/mister-guiiug/mister-no-mixup/actions/workflows/ci.yml/badge.svg"></a>
   <img alt="Firefox 142+" src="https://img.shields.io/badge/Firefox-142%2B-FF7139?logo=firefoxbrowser&logoColor=white">
   <img alt="Windows" src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4">
   <img alt="2 languages" src="https://img.shields.io/badge/languages-2-d6336c">
   <img alt="No data collected" src="https://img.shields.io/badge/data%20collected-none-2ea44f">
-  <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/github/license/mister-guiiug/mister-claude-contexts?color=blue"></a>
+  <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/github/license/mister-guiiug/mister-no-mixup?color=blue"></a>
 </p>
 
 <p align="center">
   <a href="README.fr.md">Lire en français</a>
   · <a href="docs/NATIF.md">Native side and link format</a>
+  · <a href="https://github.com/mister-guiiug/mister-no-noise">Sister extensions: No Noise</a>, <a href="https://github.com/mister-guiiug/mister-no-prices">No Prices</a>
 </p>
 
 ## Why
@@ -77,7 +78,7 @@ The extension needs ContextLinkRouter: see [docs/NATIF.md](docs/NATIF.md).
    ContextLinkRouter's folder.
 2. Install the extension:
    - **Signed `.xpi`** (recommended): `npm run paquet` with Mozilla API keys
-     produces `web-ext-artifacts/mister-claude-contexts-<version>/*.xpi`,
+     produces `web-ext-artifacts/mister-no-mixup-<version>/*.xpi`,
      signed off-catalogue. Install it from `about:addons` → gear →
      _Install Add-on From File…_.
    - **Trial**: `about:debugging` → _This Firefox_ → _Load Temporary

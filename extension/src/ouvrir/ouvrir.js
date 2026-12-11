@@ -20,7 +20,7 @@ function montrer(id) {
 function erreur(e) {
   console.error(e);
   document.getElementById("erreurDetail").textContent =
-    e instanceof MCC.ErreurLien ? t(e.cle, ...e.valeurs) : t("errOpen", e?.message ?? e);
+    e instanceof MNM.ErreurLien ? t(e.cle, ...e.valeurs) : t("errOpen", e?.message ?? e);
   montrer("erreur");
 }
 
@@ -43,15 +43,15 @@ async function fermer() {
 async function principal() {
   document.documentElement.lang = browser.i18n.getUILanguage();
   document.title = t("extName");
-  MCC.traduirePage(document, (cle) => browser.i18n.getMessage(cle));
+  MNM.traduirePage(document, (cle) => browser.i18n.getMessage(cle));
 
-  const lien = MCC.lireLien(window.location.hash);
-  const ctx = MCC.trouverContexte(await MCC.natif.contextes(), lien.nom);
-  if (!ctx) throw new MCC.ErreurLien("errUnknownContainer", lien.nom);
+  const lien = MNM.lireLien(window.location.hash);
+  const ctx = MNM.trouverContexte(await MNM.natif.contextes(), lien.nom);
+  if (!ctx) throw new MNM.ErreurLien("errUnknownContainer", lien.nom);
 
   let signe = false;
   try {
-    signe = await MCC.natif.verifier(lien);
+    signe = await MNM.natif.verifier(lien);
   } catch (e) {
     console.warn(e);
   }
@@ -60,7 +60,7 @@ async function principal() {
     return;
   }
 
-  const conteneur = await MCC.natif.assurerConteneur(ctx);
+  const conteneur = await MNM.natif.assurerConteneur(ctx);
   const onglet = await browser.tabs.getCurrent();
   await browser.tabs.create({ cookieStoreId: conteneur.cookieStoreId, url: lien.url, index: onglet.index + 1 });
   await browser.tabs.remove(onglet.id);

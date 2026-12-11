@@ -2,25 +2,26 @@
   <img src="extension/icons/icone.svg" alt="" width="112">
 </p>
 
-<h1 align="center">Contexts for Claude</h1>
+<h1 align="center">No Mix-up</h1>
 
 <p align="center">
   <strong>Une extension Firefox qui ouvre les liens de chaque contexte Claude Desktop<br>
-  dans son propre conteneur Firefox — liens signés uniquement, entièrement sur ta machine.</strong>
+  dans son propre conteneur Firefox — fini les comptes mélangés, entièrement sur ta machine.</strong>
 </p>
 
 <p align="center">
-  <a href="https://github.com/mister-guiiug/mister-claude-contexts/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/mister-guiiug/mister-claude-contexts/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/mister-guiiug/mister-no-mixup/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/mister-guiiug/mister-no-mixup/actions/workflows/ci.yml/badge.svg"></a>
   <img alt="Firefox 142+" src="https://img.shields.io/badge/Firefox-142%2B-FF7139?logo=firefoxbrowser&logoColor=white">
   <img alt="Windows" src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4">
   <img alt="2 langues" src="https://img.shields.io/badge/langues-2-d6336c">
   <img alt="Aucune donnée collectée" src="https://img.shields.io/badge/donn%C3%A9es%20collect%C3%A9es-aucune-2ea44f">
-  <a href="LICENSE"><img alt="Licence MIT" src="https://img.shields.io/github/license/mister-guiiug/mister-claude-contexts?color=blue"></a>
+  <a href="LICENSE"><img alt="Licence MIT" src="https://img.shields.io/github/license/mister-guiiug/mister-no-mixup?color=blue"></a>
 </p>
 
 <p align="center">
   <a href="README.md">Read in English</a>
   · <a href="docs/NATIF.md">Côté natif et format des liens</a>
+  · <a href="https://github.com/mister-guiiug/mister-no-noise">Extensions sœurs : No Noise</a>, <a href="https://github.com/mister-guiiug/mister-no-prices">No Prices</a>
 </p>
 
 ## Pourquoi
@@ -70,7 +71,7 @@ L'extension a besoin de ContextLinkRouter : voir [docs/NATIF.md](docs/NATIF.md).
    de ContextLinkRouter.
 2. Installer l'extension :
    - **`.xpi` signé** (recommandé) : `npm run paquet` avec les clés d'API
-     Mozilla produit `web-ext-artifacts/mister-claude-contexts-<version>/*.xpi`,
+     Mozilla produit `web-ext-artifacts/mister-no-mixup-<version>/*.xpi`,
      signé hors catalogue. L'installer depuis `about:addons` → roue dentée →
      _Installer un module depuis un fichier…_.
    - **Essai** : `about:debugging` → _Ce Firefox_ → _Charger un module

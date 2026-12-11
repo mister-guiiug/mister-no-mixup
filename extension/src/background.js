@@ -5,7 +5,7 @@
  * posés au premier tour, comme l'exige une page de fond non persistante.
  */
 function synchroniser() {
-  MCC.natif.synchroniser().catch((e) => console.warn("Contexts for Claude :", e?.cle ?? e, ...(e?.valeurs ?? [])));
+  MNM.natif.synchroniser().catch((e) => console.warn("No Mix-up :", e?.cle ?? e, ...(e?.valeurs ?? [])));
 }
 
 browser.runtime.onStartup.addListener(synchroniser);

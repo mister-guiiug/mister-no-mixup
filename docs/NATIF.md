@@ -56,7 +56,7 @@ The host manifest lists the extension id in `allowed_extensions`:
   "name": "claude_contexts",
   "type": "stdio",
   "path": "C:\\ClaudeContexts\\ContextLinkRouter.exe",
-  "allowed_extensions": ["mister-claude-contexts@mister-guiiug"]
+  "allowed_extensions": ["mister-no-mixup@mister-guiiug"]
 }
 ```
 
