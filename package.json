@@ -1,0 +1,32 @@
+{
+  "name": "mister-claude-contexts",
+  "version": "1.0.0",
+  "description": "Firefox extension that opens the links of each Claude Desktop context in its own Firefox container — signed links only, entirely local.",
+  "private": true,
+  "license": "MIT",
+  "author": "GuiiuG",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "web-ext run --config web-ext-config.mjs",
+    "lint": "web-ext lint --config web-ext-config.mjs",
+    "lint:js": "eslint . --max-warnings 0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "node --test",
+    "build": "web-ext build --config web-ext-config.mjs --overwrite-dest",
+    "paquet": "node scripts/paquet.mjs"
+  },
+  "devDependencies": {
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.2",
+    "web-ext": "^10.9.0"
+  },
+  "overrides": {
+    "multimatch": {
+      "minimatch": "^11.0.10"
+    }
+  }
+}

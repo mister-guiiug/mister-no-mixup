@@ -1,0 +1,76 @@
+:root {
+  color-scheme: light dark;
+  --fond: #f9f9fb;
+  --texte: #15141a;
+  --discret: #5b5b66;
+  --accent: #c15f3c;
+  --accent-texte: #fff;
+  --bord: #cfcfd8;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fond: #1c1b22;
+    --texte: #fbfbfe;
+    --discret: #bfbfc9;
+    --accent: #e0805c;
+    --accent-texte: #15141a;
+    --bord: #52525e;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--texte);
+  font:
+    15px/1.5 system-ui,
+    sans-serif;
+}
+
+main {
+  max-width: 44rem;
+  margin: 12vh auto 0;
+  padding: 0 1.5rem;
+}
+
+h1 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 0 0 1rem;
+}
+
+.discret {
+  color: var(--discret);
+}
+
+.detail {
+  font-family: ui-monospace, monospace;
+  font-size: 0.9rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--bord);
+  border-radius: 6px;
+  word-break: break-all;
+}
+
+.boutons {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+button {
+  font: inherit;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--bord);
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+button.principal {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-texte);
+}

@@ -1,0 +1,95 @@
+{
+  "extName": {
+    "message": "Contexts for Claude",
+    "description": "Nom de l'extension."
+  },
+  "extShortName": {
+    "message": "Contextes",
+    "description": "Nom court de l'extension."
+  },
+  "extDescription": {
+    "message": "Ouvre les liens de chaque contexte Claude Desktop dans son propre conteneur Firefox. Seuls les conteneurs déclarés par ContextLinkRouter sont acceptés, et seuls ses liens signés s'ouvrent sans confirmation.",
+    "description": "Description de l'extension, dans le gestionnaire de modules."
+  },
+  "waiting": {
+    "message": "Ouverture…",
+    "description": "Affiché pendant la vérification du lien."
+  },
+  "errTitle": {
+    "message": "Lien non ouvert",
+    "description": "Titre de la page d'erreur."
+  },
+  "errIntro": {
+    "message": "Ce lien n'a pas pu être ouvert dans un conteneur.",
+    "description": "Introduction de la page d'erreur."
+  },
+  "errUnreadable": {
+    "message": "Le lien est illisible : il ne commence pas par ext+claudectx:.",
+    "description": "Le lien est mal formé."
+  },
+  "errMissing": {
+    "message": "Le lien n'a pas de paramètre « $PARAM$ ».",
+    "description": "Un paramètre obligatoire manque.",
+    "placeholders": {
+      "param": { "content": "$1", "example": "url" }
+    }
+  },
+  "errBadUrl": {
+    "message": "L'adresse du lien n'est pas valide.",
+    "description": "Le paramètre url n'est pas une URL valide."
+  },
+  "errScheme": {
+    "message": "Seules les adresses http et https sont ouvertes (celle-ci utilise $SCHEME$).",
+    "description": "Le paramètre url utilise un schéma interdit.",
+    "placeholders": {
+      "scheme": { "content": "$1", "example": "javascript:" }
+    }
+  },
+  "errUnknownContainer": {
+    "message": "Le conteneur « $NAME$ » ne correspond à aucun contexte Claude : lien refusé.",
+    "description": "Le conteneur n'est pas déclaré dans contexts.json.",
+    "placeholders": {
+      "name": { "content": "$1", "example": "Travail" }
+    }
+  },
+  "errHost": {
+    "message": "ContextLinkRouter est injoignable ($DETAIL$). Lance Register-NativeHost.ps1, puis redémarre Firefox.",
+    "description": "L'hôte native messaging manque ou a échoué.",
+    "placeholders": {
+      "detail": { "content": "$1", "example": "No such native application claude_contexts" }
+    }
+  },
+  "errHostReply": {
+    "message": "ContextLinkRouter a refusé la demande : $DETAIL$",
+    "description": "L'hôte native messaging a répondu par une erreur.",
+    "placeholders": {
+      "detail": { "content": "$1", "example": "commande inconnue" }
+    }
+  },
+  "errOpen": {
+    "message": "L'onglet n'a pas pu être ouvert : $DETAIL$",
+    "description": "L'ouverture de l'onglet dans le conteneur a échoué.",
+    "placeholders": {
+      "detail": { "content": "$1", "example": "Invalid cookieStoreId" }
+    }
+  },
+  "confirmTitle": {
+    "message": "Ouvrir ce lien dans le conteneur « $NAME$ » ?",
+    "description": "Titre de la confirmation pour un lien non signé ou expiré.",
+    "placeholders": {
+      "name": { "content": "$1", "example": "Travail" }
+    }
+  },
+  "confirmBody": {
+    "message": "Ce lien ne vient pas de ContextLinkRouter, ou il a plus de 2 minutes. Une page web ou un autre programme a pu l'envoyer. Ne l'ouvre que si tu viens de le demander.",
+    "description": "Explication de la confirmation."
+  },
+  "confirmCancel": {
+    "message": "Annuler (recommandé)",
+    "description": "Bouton qui ferme la page sans ouvrir le lien."
+  },
+  "confirmOpen": {
+    "message": "Ouvrir quand même",
+    "description": "Bouton qui ouvre le lien non signé."
+  }
+}

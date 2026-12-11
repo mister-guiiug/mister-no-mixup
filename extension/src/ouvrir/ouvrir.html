@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Contexts for Claude</title>
+    <link rel="stylesheet" href="ouvrir.css" />
+  </head>
+  <body>
+    <main>
+      <p id="attente" class="discret" data-i18n="waiting">Opening…</p>
+
+      <section id="erreur" hidden>
+        <h1 data-i18n="errTitle">Link not opened</h1>
+        <p data-i18n="errIntro">This link could not be opened in a container.</p>
+        <p id="erreurDetail" class="detail"></p>
+      </section>
+
+      <section id="confirmation" hidden>
+        <h1 id="confirmationTitre"></h1>
+        <p data-i18n="confirmBody">
+          This link does not come from ContextLinkRouter, or it has expired (more than 2 minutes).
+        </p>
+        <p id="confirmationUrl" class="detail"></p>
+        <div class="boutons">
+          <button id="annuler" class="principal" data-i18n="confirmCancel">Cancel (recommended)</button>
+          <button id="ouvrir" data-i18n="confirmOpen">Open anyway</button>
+        </div>
+      </section>
+    </main>
+    <script src="../common/core.js"></script>
+    <script src="../common/natif.js"></script>
+    <script src="ouvrir.js"></script>
+  </body>
+</html>
