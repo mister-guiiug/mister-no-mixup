@@ -6,7 +6,7 @@ const path = require("node:path");
 
 const racine = path.join(__dirname, "..", "extension");
 const localesDir = path.join(racine, "_locales");
-const attendues = ["en", "fr"];
+const attendues = ["ar", "de", "en", "es", "fr", "hi", "it", "ja", "ko", "nl", "pl", "pt", "ru", "tr", "zh_CN"];
 const lire = (fichier) => JSON.parse(fs.readFileSync(fichier, "utf8"));
 
 describe("traductions", () => {
@@ -14,7 +14,7 @@ describe("traductions", () => {
   const en = lire(path.join(localesDir, "en", "messages.json"));
   const clesEn = Object.keys(en);
 
-  it("couvre l'anglais et le français", () => {
+  it("couvre les quinze langues", () => {
     assert.deepEqual([...dossiers].sort(), attendues);
   });
 

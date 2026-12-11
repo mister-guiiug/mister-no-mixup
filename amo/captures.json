@@ -3,21 +3,54 @@
     "fichier": "1-parcours.png",
     "legende": {
       "fr": "Le parcours d'un lien : le contexte Claude Desktop, ContextLinkRouter qui le signe, puis No Mix-up qui l'ouvre dans le bon conteneur.",
-      "en-US": "How a link travels: the Claude Desktop context, ContextLinkRouter signing it, then No Mix-up opening it in the right container."
+      "en-US": "How a link travels: the Claude Desktop context, ContextLinkRouter signing it, then No Mix-up opening it in the right container.",
+      "es-ES": "El recorrido de un enlace: el contexto de Claude Desktop, ContextLinkRouter, que lo firma, y después No Mix-up, que lo abre en el contenedor correcto.",
+      "de": "Der Weg eines Links: der Kontext von Claude Desktop, ContextLinkRouter, das ihn signiert, dann No Mix-up, das ihn im richtigen Container öffnet.",
+      "it": "Il percorso di un link: il contesto di Claude Desktop, ContextLinkRouter che lo firma, poi No Mix-up che lo apre nel contenitore giusto.",
+      "pt-PT": "O percurso de um link: o contexto do Claude Desktop, o ContextLinkRouter que o assina e depois o No Mix-up que o abre no contentor certo.",
+      "nl": "De weg van een link: de Claude Desktop-context, ContextLinkRouter die hem ondertekent, en dan No Mix-up die hem in de juiste container opent.",
+      "pl": "Droga linku: kontekst Claude Desktop, ContextLinkRouter, który go podpisuje, a następnie No Mix-up, który otwiera go we właściwym kontenerze.",
+      "zh-CN": "链接的流转过程：从 Claude Desktop 上下文出发，由 ContextLinkRouter 签名，再由 No Mix-up 在正确的容器中打开。",
+      "ja": "リンクの流れ：Claude Desktop のコンテキスト、それに署名する ContextLinkRouter、そして正しいコンテナーで開く No Mix-up。",
+      "ko": "링크가 전달되는 과정: Claude Desktop 컨텍스트, 링크에 서명하는 ContextLinkRouter, 그리고 올바른 컨테이너에서 링크를 여는 No Mix-up.",
+      "tr": "Bir bağlantının yolculuğu: Claude Desktop bağlamı, onu imzalayan ContextLinkRouter, ardından onu doğru kapsayıcıda açan No Mix-up.",
+      "ru": "Путь ссылки: контекст Claude Desktop, ContextLinkRouter, который её подписывает, затем No Mix-up, который открывает её в нужном контейнере."
     }
   },
   {
     "fichier": "2-confirmation.png",
     "legende": {
       "fr": "Un lien non signé ou expiré demande confirmation avant de s'ouvrir dans le conteneur.",
-      "en-US": "An unsigned or expired link asks for confirmation before opening in the container."
+      "en-US": "An unsigned or expired link asks for confirmation before opening in the container.",
+      "es-ES": "Un enlace sin firmar o caducado pide confirmación antes de abrirse en el contenedor.",
+      "de": "Ein unsignierter oder abgelaufener Link fragt nach einer Bestätigung, bevor er sich im Container öffnet.",
+      "it": "Un link non firmato o scaduto chiede conferma prima di aprirsi nel contenitore.",
+      "pt-PT": "Um link não assinado ou expirado pede confirmação antes de abrir no contentor.",
+      "nl": "Een niet-ondertekende of verlopen link vraagt om bevestiging voordat hij in de container wordt geopend.",
+      "pl": "Niepodpisany lub wygasły link wymaga potwierdzenia przed otwarciem w kontenerze.",
+      "zh-CN": "未签名或已过期的链接在容器中打开前会请求确认。",
+      "ja": "署名のないリンクや期限切れのリンクは、コンテナーで開く前に確認を求めます。",
+      "ko": "서명되지 않았거나 만료된 링크는 컨테이너에서 열기 전에 확인을 요청합니다.",
+      "tr": "İmzasız veya süresi dolmuş bir bağlantı, kapsayıcıda açılmadan önce onay ister.",
+      "ru": "Неподписанная или просроченная ссылка запрашивает подтверждение перед открытием в контейнере."
     }
   },
   {
     "fichier": "3-refus.png",
     "legende": {
       "fr": "Un conteneur qui n'appartient à aucun contexte Claude est refusé.",
-      "en-US": "A container that belongs to no Claude context is refused."
+      "en-US": "A container that belongs to no Claude context is refused.",
+      "es-ES": "Se rechaza un contenedor que no pertenece a ningún contexto de Claude.",
+      "de": "Ein Container, der zu keinem Claude-Kontext gehört, wird abgelehnt.",
+      "it": "Un contenitore che non appartiene a nessun contesto di Claude viene rifiutato.",
+      "pt-PT": "Um contentor que não pertence a nenhum contexto do Claude é recusado.",
+      "nl": "Een container die bij geen enkele Claude-context hoort, wordt geweigerd.",
+      "pl": "Kontener, który nie należy do żadnego kontekstu Claude, zostaje odrzucony.",
+      "zh-CN": "不属于任何 Claude 上下文的容器会被拒绝。",
+      "ja": "どの Claude コンテキストにも属さないコンテナーは拒否されます。",
+      "ko": "어떤 Claude 컨텍스트에도 속하지 않는 컨테이너는 거부됩니다.",
+      "tr": "Hiçbir Claude bağlamına ait olmayan bir kapsayıcı reddedilir.",
+      "ru": "Контейнер, не относящийся ни к одному контексту Claude, отклоняется."
     }
   }
 ]

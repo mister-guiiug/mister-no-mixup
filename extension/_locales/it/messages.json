@@ -1,0 +1,95 @@
+{
+  "extName": {
+    "message": "No Mix-up",
+    "description": "Extension name."
+  },
+  "extShortName": {
+    "message": "No Mix-up",
+    "description": "Short extension name."
+  },
+  "extDescription": {
+    "message": "Apre i link di ogni contesto di Claude Desktop nel proprio contenitore di Firefox: basta account mescolati. Sono accettati solo i contenitori dichiarati da ContextLinkRouter, e solo i suoi link firmati si aprono senza conferma.",
+    "description": "Extension description, as shown in the add-ons manager."
+  },
+  "waiting": {
+    "message": "Apertura…",
+    "description": "Shown while the link is being checked."
+  },
+  "errTitle": {
+    "message": "Link non aperto",
+    "description": "Error page title."
+  },
+  "errIntro": {
+    "message": "Non è stato possibile aprire questo link in un contenitore.",
+    "description": "Error page introduction."
+  },
+  "errUnreadable": {
+    "message": "Il link non è leggibile: non inizia con ext+claudectx:.",
+    "description": "The link is malformed."
+  },
+  "errMissing": {
+    "message": "Nel link manca il parametro “$PARAM$”.",
+    "description": "A required parameter is missing from the link.",
+    "placeholders": {
+      "param": { "content": "$1", "example": "url" }
+    }
+  },
+  "errBadUrl": {
+    "message": "L'indirizzo del link non è valido.",
+    "description": "The url parameter is not a valid URL."
+  },
+  "errScheme": {
+    "message": "Vengono aperti solo indirizzi http e https (questo usa $SCHEME$).",
+    "description": "The url parameter uses a forbidden scheme.",
+    "placeholders": {
+      "scheme": { "content": "$1", "example": "javascript:" }
+    }
+  },
+  "errUnknownContainer": {
+    "message": "Il contenitore “$NAME$” non appartiene a nessun contesto di Claude: link rifiutato.",
+    "description": "The container is not declared in contexts.json.",
+    "placeholders": {
+      "name": { "content": "$1", "example": "Work" }
+    }
+  },
+  "errHost": {
+    "message": "Impossibile raggiungere ContextLinkRouter ($DETAIL$). Eseguire Register-NativeHost.ps1, quindi riavviare Firefox.",
+    "description": "The native messaging host is missing or failed.",
+    "placeholders": {
+      "detail": { "content": "$1", "example": "No such native application claude_contexts" }
+    }
+  },
+  "errHostReply": {
+    "message": "ContextLinkRouter ha rifiutato la richiesta: $DETAIL$",
+    "description": "The native messaging host answered with an error.",
+    "placeholders": {
+      "detail": { "content": "$1", "example": "unknown command" }
+    }
+  },
+  "errOpen": {
+    "message": "Impossibile aprire la scheda: $DETAIL$",
+    "description": "Opening the tab in the container failed.",
+    "placeholders": {
+      "detail": { "content": "$1", "example": "Invalid cookieStoreId" }
+    }
+  },
+  "confirmTitle": {
+    "message": "Aprire questo link nel contenitore “$NAME$”?",
+    "description": "Confirmation page title for an unsigned or expired link.",
+    "placeholders": {
+      "name": { "content": "$1", "example": "Work" }
+    }
+  },
+  "confirmBody": {
+    "message": "Questo link non proviene da ContextLinkRouter, oppure ha più di 2 minuti. Potrebbe averlo inviato una pagina web o un altro programma. Aprirlo solo se è appena stato richiesto.",
+    "description": "Confirmation page explanation."
+  },
+  "confirmCancel": {
+    "message": "Annulla (consigliato)",
+    "description": "Button that closes the page without opening the link."
+  },
+  "confirmOpen": {
+    "message": "Apri comunque",
+    "description": "Button that opens the unsigned link."
+  }
+}

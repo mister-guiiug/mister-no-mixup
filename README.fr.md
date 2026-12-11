@@ -13,7 +13,7 @@
   <a href="https://github.com/mister-guiiug/mister-no-mixup/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/mister-guiiug/mister-no-mixup/actions/workflows/ci.yml/badge.svg"></a>
   <img alt="Firefox 142+" src="https://img.shields.io/badge/Firefox-142%2B-FF7139?logo=firefoxbrowser&logoColor=white">
   <img alt="Windows" src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4">
-  <img alt="2 langues" src="https://img.shields.io/badge/langues-2-d6336c">
+  <img alt="15 langues" src="https://img.shields.io/badge/langues-15-d6336c">
   <img alt="Aucune donnée collectée" src="https://img.shields.io/badge/donn%C3%A9es%20collect%C3%A9es-aucune-2ea44f">
   <a href="LICENSE"><img alt="Licence MIT" src="https://img.shields.io/github/license/mister-guiiug/mister-no-mixup?color=blue"></a>
 </p>
@@ -80,7 +80,8 @@ dans ce conteneur.
 
 ## Installation
 
-L'extension a besoin de ContextLinkRouter : voir [docs/NATIF.md](docs/NATIF.md).
+L'extension a besoin de ContextLinkRouter, publié dans
+[mister-no-mixup-router](https://github.com/mister-guiiug/mister-no-mixup-router) : l'installer d'abord (son README), puis :
 
 1. Déclarer l'hôte natif : lancer `Register-NativeHost.ps1` depuis le dossier
    de ContextLinkRouter.

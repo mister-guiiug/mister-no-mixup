@@ -1,0 +1,95 @@
+{
+  "extName": {
+    "message": "No Mix-up",
+    "description": "Extension name."
+  },
+  "extShortName": {
+    "message": "No Mix-up",
+    "description": "Short extension name."
+  },
+  "extDescription": {
+    "message": "각 Claude Desktop 컨텍스트의 링크를 전용 Firefox 컨테이너에서 엽니다. 이제 계정이 섞이지 않습니다. ContextLinkRouter가 선언한 컨테이너만 허용하며, 그 서명된 링크만 확인 없이 열립니다.",
+    "description": "Extension description, as shown in the add-ons manager."
+  },
+  "waiting": {
+    "message": "여는 중…",
+    "description": "Shown while the link is being checked."
+  },
+  "errTitle": {
+    "message": "링크를 열지 못함",
+    "description": "Error page title."
+  },
+  "errIntro": {
+    "message": "이 링크를 컨테이너에서 열 수 없습니다.",
+    "description": "Error page introduction."
+  },
+  "errUnreadable": {
+    "message": "링크를 읽을 수 없습니다. ext+claudectx:로 시작하지 않습니다.",
+    "description": "The link is malformed."
+  },
+  "errMissing": {
+    "message": "링크에 “$PARAM$” 매개변수가 없습니다.",
+    "description": "A required parameter is missing from the link.",
+    "placeholders": {
+      "param": { "content": "$1", "example": "url" }
+    }
+  },
+  "errBadUrl": {
+    "message": "링크의 주소가 유효하지 않습니다.",
+    "description": "The url parameter is not a valid URL."
+  },
+  "errScheme": {
+    "message": "http 및 https 주소만 열 수 있습니다(이 주소는 $SCHEME$ 사용).",
+    "description": "The url parameter uses a forbidden scheme.",
+    "placeholders": {
+      "scheme": { "content": "$1", "example": "javascript:" }
+    }
+  },
+  "errUnknownContainer": {
+    "message": "“$NAME$” 컨테이너는 어떤 Claude 컨텍스트에도 속하지 않으므로 링크를 거부했습니다.",
+    "description": "The container is not declared in contexts.json.",
+    "placeholders": {
+      "name": { "content": "$1", "example": "Work" }
+    }
+  },
+  "errHost": {
+    "message": "ContextLinkRouter에 연결할 수 없습니다($DETAIL$). Register-NativeHost.ps1을 실행한 다음 Firefox를 다시 시작하세요.",
+    "description": "The native messaging host is missing or failed.",
+    "placeholders": {
+      "detail": { "content": "$1", "example": "No such native application claude_contexts" }
+    }
+  },
+  "errHostReply": {
+    "message": "ContextLinkRouter가 요청을 거부했습니다: $DETAIL$",
+    "description": "The native messaging host answered with an error.",
+    "placeholders": {
+      "detail": { "content": "$1", "example": "unknown command" }
+    }
+  },
+  "errOpen": {
+    "message": "탭을 열 수 없습니다: $DETAIL$",
+    "description": "Opening the tab in the container failed.",
+    "placeholders": {
+      "detail": { "content": "$1", "example": "Invalid cookieStoreId" }
+    }
+  },
+  "confirmTitle": {
+    "message": "이 링크를 “$NAME$” 컨테이너에서 여시겠습니까?",
+    "description": "Confirmation page title for an unsigned or expired link.",
+    "placeholders": {
+      "name": { "content": "$1", "example": "Work" }
+    }
+  },
+  "confirmBody": {
+    "message": "이 링크는 ContextLinkRouter에서 온 것이 아니거나 생성된 지 2분이 넘었습니다. 웹 페이지나 다른 프로그램이 보냈을 수 있습니다. 방금 직접 요청한 경우에만 여세요.",
+    "description": "Confirmation page explanation."
+  },
+  "confirmCancel": {
+    "message": "취소(권장)",
+    "description": "Button that closes the page without opening the link."
+  },
+  "confirmOpen": {
+    "message": "그래도 열기",
+    "description": "Button that opens the unsigned link."
+  }
+}

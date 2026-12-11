@@ -78,11 +78,25 @@ export async function chargerCaptures(dossier = path.join(racine, "amo")) {
  * addons.mozilla.org qui les reçoivent. La première est celle sous laquelle
  * amo/fiche.json range la description ; les suivantes en reçoivent une copie
  * (variantes régionales), sans quoi leurs visiteurs verraient le français,
- * langue par défaut de la fiche. No Mix-up n'a que le français et l'anglais.
+ * langue par défaut de la fiche. AMO ne propose aucun texte de fiche en arabe
+ * ni en hindi : ces deux langues n'y reçoivent rien.
  */
 export const LANGUES_AMO = Object.freeze({
   fr: ["fr"],
   en: ["en-US", "en-GB", "en-CA"],
+  es: ["es-ES", "es-MX", "es-AR", "es-CL"],
+  de: ["de"],
+  it: ["it"],
+  pt: ["pt-PT", "pt-BR"],
+  nl: ["nl"],
+  pl: ["pl"],
+  zh_CN: ["zh-CN"],
+  ja: ["ja"],
+  ko: ["ko"],
+  tr: ["tr"],
+  ru: ["ru"],
+  ar: [],
+  hi: [],
 });
 
 /** Les langues sous lesquelles amo/ range ses textes : la première de chaque entrée de LANGUES_AMO. */

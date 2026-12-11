@@ -13,7 +13,7 @@
   <a href="https://github.com/mister-guiiug/mister-no-mixup/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/mister-guiiug/mister-no-mixup/actions/workflows/ci.yml/badge.svg"></a>
   <img alt="Firefox 142+" src="https://img.shields.io/badge/Firefox-142%2B-FF7139?logo=firefoxbrowser&logoColor=white">
   <img alt="Windows" src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4">
-  <img alt="2 languages" src="https://img.shields.io/badge/languages-2-d6336c">
+  <img alt="15 languages" src="https://img.shields.io/badge/languages-15-d6336c">
   <img alt="No data collected" src="https://img.shields.io/badge/data%20collected-none-2ea44f">
   <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/github/license/mister-guiiug/mister-no-mixup?color=blue"></a>
 </p>
@@ -87,7 +87,8 @@ Claude Desktop (Work)  ──link──▶  ContextLinkRouter  ──ext+claudec
 
 ## Install
 
-The extension needs ContextLinkRouter: see [docs/NATIF.md](docs/NATIF.md).
+The extension needs ContextLinkRouter, published in
+[mister-no-mixup-router](https://github.com/mister-guiiug/mister-no-mixup-router): install it first (its README), then:
 
 1. Register the native host: run `Register-NativeHost.ps1` from
    ContextLinkRouter's folder.

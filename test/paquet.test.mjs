@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 
 const lire = (chemin) => readFileSync(new URL(`../${chemin}`, import.meta.url), "utf8");
@@ -81,7 +81,11 @@ describe("la publication", () => {
   });
 
   it("chaque résumé tient dans les 250 caractères d'addons.mozilla.org", () => {
-    for (const langue of ["en", "fr"]) {
+    const langues = readdirSync(new URL("../extension/_locales/", import.meta.url), { withFileTypes: true })
+      .filter((d) => d.isDirectory())
+      .map((d) => d.name);
+    assert.equal(langues.length, 15);
+    for (const langue of langues) {
       const messages = JSON.parse(lire(`extension/_locales/${langue}/messages.json`));
       assert.ok([...messages.extDescription.message].length <= 250, langue);
       assert.ok([...messages.extName.message].length <= 50, langue);
@@ -92,6 +96,7 @@ describe("la publication", () => {
 describe("la fiche d'addons.mozilla.org", async () => {
   const fiche = JSON.parse(lire("amo/fiche.json"));
   const { etatDe, jeton } = await import("../scripts/amo.mjs");
+  const { languesDeFiche } = await import("../scripts/fiche-amo.mjs");
   const CATEGORIES = [
     "alerts-updates",
     "appearance",
@@ -116,8 +121,8 @@ describe("la fiche d'addons.mozilla.org", async () => {
     assert.equal(fiche.version.license, JSON.parse(lire("package.json")).license);
   });
 
-  it("décrit l'extension en français et en anglais, avec le dépôt et le prérequis", () => {
-    assert.deepEqual(Object.keys(fiche.description).sort(), ["en-US", "fr"]);
+  it("décrit l'extension dans chaque langue de la fiche, avec le dépôt et le prérequis", () => {
+    assert.deepEqual(Object.keys(fiche.description).sort(), [...languesDeFiche()].sort());
     for (const langue of Object.keys(fiche.description)) {
       const texte = fiche.description[langue];
       assert.ok(texte.length > 200, langue);
@@ -202,9 +207,35 @@ describe("la fiche tenue par le dépôt (fiche-amo.mjs)", async () => {
   const { chargerCaptures, planifier, languesDeFiche, etendre, ficheVoulue, ficheAbsente } =
     await import("../scripts/fiche-amo.mjs");
 
-  it("range ses textes en français et en anglais, copiés vers les variantes anglaises", () => {
-    assert.deepEqual(languesDeFiche(), ["fr", "en-US"]);
-    assert.deepEqual(etendre({ fr: "a", "en-US": "b" }), { fr: "a", "en-US": "b", "en-GB": "b", "en-CA": "b" });
+  it("range ses textes dans treize langues, copiés vers les variantes régionales", () => {
+    assert.deepEqual(languesDeFiche(), [
+      "fr",
+      "en-US",
+      "es-ES",
+      "de",
+      "it",
+      "pt-PT",
+      "nl",
+      "pl",
+      "zh-CN",
+      "ja",
+      "ko",
+      "tr",
+      "ru",
+    ]);
+    assert.deepEqual(etendre({ fr: "a", "en-US": "b", "es-ES": "c", "pt-PT": "d", ja: "e" }), {
+      fr: "a",
+      "en-US": "b",
+      "en-GB": "b",
+      "en-CA": "b",
+      "es-ES": "c",
+      "es-MX": "c",
+      "es-AR": "c",
+      "es-CL": "c",
+      "pt-PT": "d",
+      "pt-BR": "d",
+      ja: "e",
+    });
   });
 
   it("des captures PNG de 1280 × 800, légendées dans chaque langue de la fiche", async () => {

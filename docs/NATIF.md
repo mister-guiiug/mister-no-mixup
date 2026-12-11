@@ -10,8 +10,10 @@ small Windows program that runs two roles:
 2. **Native messaging host** `claude_contexts`. Firefox starts it to answer
    the extension, one message at a time.
 
-ContextLinkRouter lives in its own folder (`C:\ClaudeContexts`), with the
-`contexts.json` file that declares the contexts.
+ContextLinkRouter is published in
+[mister-no-mixup-router](https://github.com/mister-guiiug/mister-no-mixup-router): source,
+tests, install and release zip. It lives in a folder of its own (for example
+`C:\ClaudeContexts`), with the `contexts.json` file that declares the contexts.
 
 ## Link format
 
