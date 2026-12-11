@@ -134,6 +134,15 @@ describe("la fiche d'addons.mozilla.org", async () => {
         liens.some((url) => url.hostname === "github.com" && url.pathname === "/mister-guiiug/mister-no-mixup"),
         langue,
       );
+      // Le prérequis se télécharge : le lecteur doit trouver le routeur depuis la fiche.
+      assert.ok(
+        liens.some(
+          (url) => url.hostname === "github.com" && url.pathname.startsWith("/mister-guiiug/mister-no-mixup-router"),
+        ),
+        langue,
+      );
+      // AMO retire les accents graves : la fiche synchronisée différerait à chaque passage.
+      assert.ok(!texte.includes("`"), `${langue} : accent grave`);
     }
   });
 
