@@ -111,7 +111,16 @@ export function client({
     async version(id, numero) {
       let page = new URL(`addons/addon/${encodeURIComponent(id)}/versions/?filter=all_with_unlisted&page_size=50`, API);
       while (page) {
-        const { results, next } = await demander(page);
+        let reponse;
+        try {
+          reponse = await demander(page);
+        } catch (erreur) {
+          // Une extension jamais soumise n'existe pas encore pour AMO : 404, donc
+          // aucune version, et la première soumission la créera.
+          if (String(erreur?.message).startsWith("AMO 404 sur GET")) return null;
+          throw erreur;
+        }
+        const { results, next } = reponse;
         const trouvee = results.find((v) => v.version === numero);
         if (trouvee) return trouvee;
         page = next ? new URL(next) : null;

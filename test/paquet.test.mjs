@@ -181,6 +181,17 @@ describe("le client d'addons.mozilla.org", async () => {
     assert.equal(await amo.version("a@b", "9.9.9"), null);
   });
 
+  it("tient une extension jamais soumise (404) pour sans version, et laisse échouer le reste", async () => {
+    const echec = (status) => async () => ({
+      ok: false,
+      status,
+      headers: new Headers({ "content-type": "application/json" }),
+      text: async () => '{"detail":"Not found."}',
+    });
+    assert.equal(await client({ cle: "k", secret: "s", fetch: echec(404) }).version("a@b", "1.0.0"), null);
+    await assert.rejects(client({ cle: "k", secret: "s", fetch: echec(500) }).version("a@b", "1.0.0"), /AMO 500/);
+  });
+
   it("attend la fin de la relecture, sans dépasser le délai", async () => {
     let appels = 0;
     const fetch = async () => {
