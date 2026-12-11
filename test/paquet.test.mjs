@@ -197,3 +197,56 @@ describe("le client d'addons.mozilla.org", async () => {
     assert.equal(estDebitLimite(undefined), false);
   });
 });
+
+describe("la fiche tenue par le dépôt (fiche-amo.mjs)", async () => {
+  const { chargerCaptures, planifier, languesDeFiche, etendre, ficheVoulue, ficheAbsente } =
+    await import("../scripts/fiche-amo.mjs");
+
+  it("range ses textes en français et en anglais, copiés vers les variantes anglaises", () => {
+    assert.deepEqual(languesDeFiche(), ["fr", "en-US"]);
+    assert.deepEqual(etendre({ fr: "a", "en-US": "b" }), { fr: "a", "en-US": "b", "en-GB": "b", "en-CA": "b" });
+  });
+
+  it("des captures PNG de 1280 × 800, légendées dans chaque langue de la fiche", async () => {
+    const captures = await chargerCaptures();
+    assert.ok(captures.length >= 1);
+    assert.deepEqual(
+      captures.map((c) => c.position),
+      captures.map((_, i) => i),
+    );
+    for (const c of captures) assert.ok(c.legende.fr && c.legende["en-US"] && c.legende["en-GB"], c.fichier);
+  });
+
+  it("tire nom, résumé, description et page d'accueil du dépôt", async () => {
+    const voulue = await ficheVoulue();
+    assert.equal(voulue.name.fr, "No Mix-up");
+    assert.equal(voulue.homepage["en-US"], manifeste.homepage_url);
+    assert.deepEqual(voulue.categories, JSON.parse(lire("amo/fiche.json")).categories);
+  });
+
+  it("ajoute ce qui manque et ne touche pas aux captures étrangères", () => {
+    const voulues = [
+      { fichier: "a.png", legende: { fr: "A", "en-US": "A en" }, position: 0 },
+      { fichier: "b.png", legende: { fr: "B", "en-US": "B en" }, position: 1 },
+    ];
+    const { ajouter, modifier, etrangeres } = planifier(voulues, [
+      { id: 7, caption: { fr: "B", "en-US": "vieux" }, position: 1 },
+      { id: 9, caption: { fr: "Faite à la main" }, position: 2 },
+    ]);
+    assert.deepEqual(
+      ajouter.map((c) => c.fichier),
+      ["a.png"],
+    );
+    assert.equal(modifier[0].id, 7);
+    assert.equal(etrangeres.length, 1);
+  });
+
+  it("reconnaît une fiche pas encore créée, et elle seule", () => {
+    const id = "mister-no-mixup@mister-guiiug";
+    const fiche = "https://addons.mozilla.org/api/v5/addons/addon/mister-no-mixup%40mister-guiiug/";
+    assert.equal(ficheAbsente(new Error(`AMO 404 sur GET ${fiche} : {"detail":"Not found."}`), id), true);
+    assert.equal(ficheAbsente(new Error(`AMO 404 sur GET ${fiche}previews/12/`), id), false);
+    assert.equal(ficheAbsente(new Error(`AMO 401 sur GET ${fiche}`), id), false);
+    assert.equal(ficheAbsente(undefined, id), false);
+  });
+});

@@ -24,6 +24,21 @@
   · <a href="https://github.com/mister-guiiug/mister-no-noise">Sister extensions: No Noise</a>, <a href="https://github.com/mister-guiiug/mister-no-prices">No Prices</a>
 </p>
 
+<p align="center">
+  <img src="amo/captures/1-parcours.png" alt="How a link travels: Claude Desktop context, ContextLinkRouter, No Mix-up" width="640">
+</p>
+
+<table>
+  <tr>
+    <td><img src="amo/captures/2-confirmation.png" alt="Confirmation page for an unsigned or expired link"></td>
+    <td><img src="amo/captures/3-refus.png" alt="Refusal of a container that belongs to no Claude context"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Unsigned or expired links ask first</sub></td>
+    <td align="center"><sub>Only the containers of your contexts</sub></td>
+  </tr>
+</table>
+
 ## Why
 
 Claude Desktop can run several **contexts** side by side — one per account or

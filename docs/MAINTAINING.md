@@ -48,8 +48,21 @@ Templates live in [`deploiement/`](../deploiement/).
 
 ## The addons.mozilla.org listing
 
-AMO reads the name and summary from the manifest (`extName`,
-`extDescription`) when the listing is created, and the description, category
-and licence from [`amo/fiche.json`](../amo/fiche.json). Screenshots and later
-listing updates are done on the AMO site for now (No Noise syncs them with
-`fiche-amo.mjs`).
+[`fiche-amo.yml`](../.github/workflows/fiche-amo.yml) syncs the listing when
+its sources change on `main`, and daily. It ends green without the secrets, or
+while the listing does not exist yet (before the first submission).
+
+| On the listing        | Comes from                                                               |
+| --------------------- | ------------------------------------------------------------------------ |
+| name, summary         | `extName`, `extDescription` per language (fr, en)                        |
+| description, category | [`amo/fiche.json`](../amo/fiche.json)                                    |
+| homepage              | the manifest’s `homepage_url`                                            |
+| icon                  | `extension/icons/icone-128.png`                                          |
+| screenshots           | [`amo/captures.json`](../amo/captures.json) + `amo/captures/` (1280×800) |
+
+Only fields that differ are changed; a screenshot on the listing but not in
+the repository is reported, never deleted.
+
+Regenerate screenshots and the PNG icon: `npm run captures` (Chrome +
+`playwright-core`). Screenshots 2 and 3 render the real opener page with a
+stubbed WebExtension API.

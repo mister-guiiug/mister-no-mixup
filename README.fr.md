@@ -24,6 +24,21 @@
   · <a href="https://github.com/mister-guiiug/mister-no-noise">Extensions sœurs : No Noise</a>, <a href="https://github.com/mister-guiiug/mister-no-prices">No Prices</a>
 </p>
 
+<p align="center">
+  <img src="amo/captures/1-parcours.png" alt="Le parcours d'un lien : contexte Claude Desktop, ContextLinkRouter, No Mix-up" width="640">
+</p>
+
+<table>
+  <tr>
+    <td><img src="amo/captures/2-confirmation.png" alt="Page de confirmation d'un lien non signé ou expiré"></td>
+    <td><img src="amo/captures/3-refus.png" alt="Refus d'un conteneur qui n'appartient à aucun contexte Claude"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Un lien non signé ou expiré demande confirmation</sub></td>
+    <td align="center"><sub>Seulement les conteneurs de tes contextes</sub></td>
+  </tr>
+</table>
+
 ## Pourquoi
 
 Claude Desktop peut faire tourner plusieurs **contextes** côte à côte — un par

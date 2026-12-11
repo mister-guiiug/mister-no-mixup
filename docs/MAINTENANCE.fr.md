@@ -48,8 +48,21 @@ Les modèles sont dans [`deploiement/`](../deploiement/).
 
 ## La fiche addons.mozilla.org
 
-AMO lit le nom et le résumé dans le manifeste (`extName`, `extDescription`) à
-la création de la fiche, et la description, la catégorie et la licence dans
-[`amo/fiche.json`](../amo/fiche.json). Les captures et les mises à jour
-suivantes de la fiche se font pour l'instant sur le site d'AMO (No Noise les
-synchronise avec `fiche-amo.mjs`).
+[`fiche-amo.yml`](../.github/workflows/fiche-amo.yml) synchronise la fiche
+quand ses sources changent sur `main`, et chaque jour. Il finit en vert sans
+les secrets, ou tant que la fiche n'existe pas (avant la première soumission).
+
+| Sur la fiche           | Vient de                                                                 |
+| ---------------------- | ------------------------------------------------------------------------ |
+| nom, résumé            | `extName`, `extDescription` de chaque langue (fr, en)                    |
+| description, catégorie | [`amo/fiche.json`](../amo/fiche.json)                                    |
+| page d'accueil         | `homepage_url` du manifeste                                              |
+| icône                  | `extension/icons/icone-128.png`                                          |
+| captures               | [`amo/captures.json`](../amo/captures.json) + `amo/captures/` (1280×800) |
+
+Seuls les champs qui diffèrent sont modifiés ; une capture présente sur la
+fiche mais pas dans le dépôt est signalée, jamais supprimée.
+
+Régénérer les captures et l'icône PNG : `npm run captures` (Chrome +
+`playwright-core`). Les captures 2 et 3 affichent la vraie page d'ouverture,
+avec une API WebExtension factice.

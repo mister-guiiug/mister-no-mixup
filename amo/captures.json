@@ -1,0 +1,23 @@
+[
+  {
+    "fichier": "1-parcours.png",
+    "legende": {
+      "fr": "Le parcours d'un lien : le contexte Claude Desktop, ContextLinkRouter qui le signe, puis No Mix-up qui l'ouvre dans le bon conteneur.",
+      "en-US": "How a link travels: the Claude Desktop context, ContextLinkRouter signing it, then No Mix-up opening it in the right container."
+    }
+  },
+  {
+    "fichier": "2-confirmation.png",
+    "legende": {
+      "fr": "Un lien non signé ou expiré demande confirmation avant de s'ouvrir dans le conteneur.",
+      "en-US": "An unsigned or expired link asks for confirmation before opening in the container."
+    }
+  },
+  {
+    "fichier": "3-refus.png",
+    "legende": {
+      "fr": "Un conteneur qui n'appartient à aucun contexte Claude est refusé.",
+      "en-US": "A container that belongs to no Claude context is refused."
+    }
+  }
+]
