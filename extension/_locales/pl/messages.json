@@ -53,7 +53,7 @@
     }
   },
   "errHost": {
-    "message": "Nie można połączyć się z ContextLinkRouter ($DETAIL$). Należy uruchomić Register-NativeHost.ps1, a następnie ponownie uruchomić przeglądarkę Firefox.",
+    "message": "Nie można połączyć się z ContextLinkRouter ($DETAIL$). Należy uruchomić ContextLinkRouter.exe --install, a następnie ponownie uruchomić przeglądarkę Firefox.",
     "description": "The native messaging host is missing or failed.",
     "placeholders": {
       "detail": { "content": "$1", "example": "No such native application claude_contexts" }

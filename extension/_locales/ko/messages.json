@@ -53,7 +53,7 @@
     }
   },
   "errHost": {
-    "message": "ContextLinkRouter에 연결할 수 없습니다($DETAIL$). Register-NativeHost.ps1을 실행한 다음 Firefox를 다시 시작하세요.",
+    "message": "ContextLinkRouter에 연결할 수 없습니다($DETAIL$). ContextLinkRouter.exe --install을 실행한 다음 Firefox를 다시 시작하세요.",
     "description": "The native messaging host is missing or failed.",
     "placeholders": {
       "detail": { "content": "$1", "example": "No such native application claude_contexts" }

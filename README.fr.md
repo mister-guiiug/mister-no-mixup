@@ -83,8 +83,9 @@ dans ce conteneur.
 L'extension a besoin de ContextLinkRouter, publié dans
 [mister-no-mixup-router](https://github.com/mister-guiiug/mister-no-mixup-router) : l'installer d'abord (son README), puis :
 
-1. Déclarer l'hôte natif : lancer `Register-NativeHost.ps1` depuis le dossier
-   de ContextLinkRouter.
+1. Déclarer ContextLinkRouter comme navigateur et hôte natif : lancer
+   `ContextLinkRouter.exe --install` (utilisateur courant, sans droits admin),
+   puis vérifier avec `ContextLinkRouter.exe --status`.
 2. Installer l'extension :
    - **Depuis Modules Firefox** (une fois publiée) :
      [addons.mozilla.org/firefox/addon/mister-no-mixup@mister-guiiug](https://addons.mozilla.org/firefox/addon/mister-no-mixup@mister-guiiug/),

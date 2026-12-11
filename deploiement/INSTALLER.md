@@ -20,9 +20,10 @@ Firefox, puis **Ajouter à Firefox**.
 ## 1. Prérequis : ContextLinkRouter
 
 L’extension ne fait rien seule. ContextLinkRouter doit être déclaré comme hôte
-native messaging `claude_contexts` : lancer `Register-NativeHost.ps1` depuis son
-dossier, puis redémarrer Firefox. Détails :
-<https://github.com/mister-guiiug/mister-no-mixup/blob/main/docs/NATIF.md>
+native messaging `claude_contexts` : lancer `ContextLinkRouter.exe --install`
+(utilisateur courant, sans droits admin), puis redémarrer Firefox.
+`ContextLinkRouter.exe --status` vérifie l'ensemble, dont la présence de cette
+extension. Détails : <https://github.com/mister-guiiug/mister-no-mixup-router>
 
 Dans `contexts.json`, mettre `"firefoxProtocol": "ext+claudectx"`.
 

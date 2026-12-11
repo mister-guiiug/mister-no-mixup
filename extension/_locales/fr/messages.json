@@ -53,7 +53,7 @@
     }
   },
   "errHost": {
-    "message": "ContextLinkRouter est injoignable ($DETAIL$). Lance Register-NativeHost.ps1, puis redémarre Firefox.",
+    "message": "ContextLinkRouter est injoignable ($DETAIL$). Lance ContextLinkRouter.exe --install, puis redémarre Firefox.",
     "description": "L'hôte native messaging manque ou a échoué.",
     "placeholders": {
       "detail": { "content": "$1", "example": "No such native application claude_contexts" }

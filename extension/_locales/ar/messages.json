@@ -53,7 +53,7 @@
     }
   },
   "errHost": {
-    "message": "يتعذّر الوصول إلى ContextLinkRouter ($DETAIL$). شغّل Register-NativeHost.ps1، ثم أعد تشغيل Firefox.",
+    "message": "يتعذّر الوصول إلى ContextLinkRouter ($DETAIL$). شغّل ContextLinkRouter.exe --install، ثم أعد تشغيل Firefox.",
     "description": "The native messaging host is missing or failed.",
     "placeholders": {
       "detail": { "content": "$1", "example": "No such native application claude_contexts" }

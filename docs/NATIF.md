@@ -4,16 +4,17 @@ The extension does nothing on its own. It relies on **ContextLinkRouter**, a
 small Windows program that runs two roles:
 
 1. **Default browser for Windows.** When a Claude Desktop window opens a link,
-   ContextLinkRouter finds which context the window belongs to (from the
-   `--user-data-dir` of its `claude.exe` process) and rewrites the link for
-   this extension.
+   ContextLinkRouter finds which context the window belongs to (first from
+   the `CLAUDE_CONFIG_DIR` it inherits from that Claude Desktop, otherwise from
+   the `--user-data-dir` of its `claude.exe` process) and rewrites the link
+   for this extension.
 2. **Native messaging host** `claude_contexts`. Firefox starts it to answer
    the extension, one message at a time.
 
 ContextLinkRouter is published in
 [mister-no-mixup-router](https://github.com/mister-guiiug/mister-no-mixup-router): source,
-tests, install and release zip. It lives in a folder of its own (for example
-`C:\ClaudeContexts`), with the `contexts.json` file that declares the contexts.
+tests, install and releases. Its `contexts.json`, which declares the contexts,
+lives in `%LOCALAPPDATA%\NoMixup` (or next to the exe, in portable mode).
 
 ## Link format
 
@@ -44,8 +45,9 @@ JSON. Messages over 1 MB are refused.
 
 ## Host registration
 
-`Register-NativeHost.ps1` (in ContextLinkRouter's folder) writes the host
-manifest and its key, for the current user only:
+`ContextLinkRouter.exe --install` writes the host manifest (in
+`%LOCALAPPDATA%\NoMixup\native-host\`) and its key, for the current user only;
+`--uninstall` removes them and `--status` checks them:
 
 ```
 HKCU\Software\Mozilla\NativeMessagingHosts\claude_contexts
@@ -57,7 +59,7 @@ The host manifest lists the extension id in `allowed_extensions`:
 {
   "name": "claude_contexts",
   "type": "stdio",
-  "path": "C:\\ClaudeContexts\\ContextLinkRouter.exe",
+  "path": "C:\\Program Files\\No Mix-up Router\\ContextLinkRouter.exe",
   "allowed_extensions": ["mister-no-mixup@mister-guiiug"]
 }
 ```
@@ -72,6 +74,7 @@ The host manifest lists the extension id in `allowed_extensions`:
     {
       "alias": "Work",
       "profileDir": "…",
+      "claudeConfigDir": "…",
       "firefoxContainer": "Work",
       "firefoxColor": "green",
       "firefoxIcon": "briefcase"

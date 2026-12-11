@@ -53,7 +53,7 @@
     }
   },
   "errHost": {
-    "message": "ContextLinkRouter ist nicht erreichbar ($DETAIL$). Führen Sie Register-NativeHost.ps1 aus und starten Sie Firefox anschließend neu.",
+    "message": "ContextLinkRouter ist nicht erreichbar ($DETAIL$). Führen Sie ContextLinkRouter.exe --install aus und starten Sie Firefox anschließend neu.",
     "description": "The native messaging host is missing or failed.",
     "placeholders": {
       "detail": { "content": "$1", "example": "No such native application claude_contexts" }

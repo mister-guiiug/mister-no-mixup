@@ -90,8 +90,9 @@ Claude Desktop (Work)  ──link──▶  ContextLinkRouter  ──ext+claudec
 The extension needs ContextLinkRouter, published in
 [mister-no-mixup-router](https://github.com/mister-guiiug/mister-no-mixup-router): install it first (its README), then:
 
-1. Register the native host: run `Register-NativeHost.ps1` from
-   ContextLinkRouter's folder.
+1. Register ContextLinkRouter as browser and native host: run
+   `ContextLinkRouter.exe --install` (current user, no admin rights), then
+   check with `ContextLinkRouter.exe --status`.
 2. Install the extension:
    - **From Firefox Add-ons** (once published):
      [addons.mozilla.org/firefox/addon/mister-no-mixup@mister-guiiug](https://addons.mozilla.org/firefox/addon/mister-no-mixup@mister-guiiug/),
